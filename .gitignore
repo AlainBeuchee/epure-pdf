@@ -16,3 +16,6 @@ local.properties
 
 # Personal or copyrighted PDFs: the test set lives outside the repository
 *.pdf
+
+# Local Claude Code settings: personal, never committed
+.claude/settings.local.json
