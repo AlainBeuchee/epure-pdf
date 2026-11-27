@@ -1192,3 +1192,31 @@ La liste à jour des points `[À DÉCIDER]` est tenue dans `SPEC.md` §9.1, avec
 
 **Réversibilité**
 Totale : aucun code modifié.
+
+
+## DEC-0046 — Portée du mode nuit : global (F-8.3)
+
+- Date : 27/11/2026
+- Statut : Adoptée
+- Jalon : 3 (session 3b), F-8.3
+- Exigences concernées : F-8.3, F-8.4, DEC-0029
+
+**Contexte**
+`SPEC.md` F-8.3 laissait ouverte la portée du réglage « Nuit » : global (a) ou par document (b). Le réglage était déjà implémenté comme global (DEC-0029) sans que le point soit fermé dans `SPEC.md`.
+
+**Options**
+- (a) Global : vaut pour tous les documents, mémorisé.
+- (b) Par document : mémorisé pour chaque fichier.
+
+**Décision**
+Option (a) : le mode nuit est un réglage global, mémorisé, comme le prévoit la proposition de `SPEC.md`.
+
+**Justification**
+Conforme à la proposition du `SPEC.md` et à DEC-0029. Plus simple (pas de stockage par document, donc pas de lien avec les récents) et cohérent avec la lecture sans distraction.
+
+**Conséquences**
+- Aucun changement de code.
+- `SPEC.md` F-8.3 et §9.1 : point retiré des `[À DÉCIDER]` avec renvoi à cette entrée.
+
+**Réversibilité**
+Facile : passer au réglage par document demanderait un stockage par URI et une nouvelle entrée.

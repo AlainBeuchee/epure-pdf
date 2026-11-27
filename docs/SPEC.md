@@ -187,7 +187,7 @@ Navigation : état simple géré à la main, sans `navigation-compose` (`CHARTE.
 
 **F-8.2** Limite assumée : les images et figures sont aussi inversées (aspect négatif). C'est la solution simple ; pas de traitement sélectif des images.
 
-**F-8.3** **[À DÉCIDER]** Portée du réglage : (a) global (vaut pour tous les documents, mémorisé) ; (b) par document. Proposition : (a).
+**F-8.3** Portée du réglage : global (vaut pour tous les documents, mémorisé). Décidé : DEC-0046.
 
 **F-8.4** L'inversion s'applique à l'affichage (filtre de couleur), sans nouveau rendu des pages.
 
@@ -385,7 +385,7 @@ Conséquence : **aucune permission déclarée** dans le manifeste (objectif). Pa
 | F-6.3 | Répartition barre / menu « Plus » | 3 | Décidé : menu « Plus » avec « Partager », « Mode nuit », « Écran allumé » (DEC-0031) |
 | F-7.1 | Indicateur permanent | 3 | Non |
 | F-7.3 | Poignée de défilement rapide | 5 | Écartée (DEC-0039) |
-| F-8.3 | Mode nuit global ou par document | 3 | Global |
+| F-8.3 | Mode nuit global ou par document | 3 | Décidé : global (DEC-0046) |
 | F-9.2 | Écran allumé par défaut | 3 | Décidé : activé (DEC-0030) |
 | F-10.2 | Libellé des marque-pages | 4 | Décidé : numéro seul (DEC-0035) |
 | F-11.2 | Recherche insensible aux accents | 4 | Décidé : si le moteur le permet (DEC-0035) |
