@@ -1220,3 +1220,47 @@ Conforme à la proposition du `SPEC.md` et à DEC-0029. Plus simple (pas de stoc
 
 **Réversibilité**
 Facile : passer au réglage par document demanderait un stockage par URI et une nouvelle entrée.
+
+
+## DEC-0047 — Manipulation de PDF : application séparée, périmètre restreint
+
+- Date : 27/11/2026
+- Statut : Adoptée
+- Jalon : hors feuille de route d'Épure PDF
+- Exigences concernées : SPEC.md §1 (hors périmètre : édition), DEC-0033, DEC-0037
+
+**Contexte**
+Le porteur demande de pouvoir découper un PDF à partir d'une page, et plus généralement de le transformer. Épure PDF est un lecteur sans écriture dans les fichiers (SPEC.md §1, DEC-0033). `PdfRenderer` ne sait qu'afficher. Une fonction d'écriture demande une bibliothèque d'analyse et d'écriture PDF, et le lecteur doit rester sans dépendance de ce type.
+
+**Options**
+- (a) Ajouter la fonction à Épure PDF.
+- (b) Créer une application séparée, sur le modèle de DEC-0037, sans dépendance de code avec Épure PDF.
+
+**Décision**
+Option (b). Une application séparée de manipulation de PDF, nommée « Épure PDF Cut » (choix du porteur), dans la famille Épure. Identifiant de paquet à fixer à la création. Périmètre restreint à trois fonctions :
+1. découper un PDF à partir d'une page (deux fichiers) ;
+2. fusionner plusieurs PDF en un seul ;
+3. supprimer des pages d'un PDF.
+
+Règles de cette application :
+- Le fichier d'origine n'est jamais modifié ni supprimé. Chaque résultat est un nouveau fichier, créé par le sélecteur système de création (`ACTION_CREATE_DOCUMENT`).
+- Pas de copie durable des documents reçus (DEC-0033 reste la règle pour Épure PDF ; ici, seul le fichier produit à la demande de l'utilisateur est écrit).
+- Pas de réseau, aucune permission `INTERNET`, aucune permission de stockage, aucun service, aucun `WorkManager`, aucune notification, aucune bibliothèque d'analyse (DEC-0005, DEC-0006 à DEC-0008 appliqués à cette app).
+- Pas de rendu de pages dans cette version. Les miniatures et l'aperçu restent hors périmètre.
+- Les fonctions sont des opérations de transformation de structure : pas de réécriture du contenu des pages.
+
+**Bibliothèque retenue (proposée et validée par le porteur)**
+- Nom : PDFBox pour Android (port Android de Apache PDFBox).
+- Licence : Apache 2.0, compatible GPL v3.
+- Alternative écartée : iText (licence AGPL pour les versions récentes, incompatible avec une distribution simple sans reprise du code ; écartée). Autre alternative : écrire soi-même un analyseur PDF, écarté (trop de cas, risque élevé).
+- Effet attendu sur le manifeste fusionné : aucune permission attendue. Vérification obligatoire à l'ajout avec `aapt2 dump permissions` (DEC-0032) ; toute permission injectée est à signaler et retirer (CLAUDE.md §4).
+- Poids de l'APK : à mesurer à l'ajout ; à consigner dans une entrée séparée si l'effet est important.
+- Version exacte : à fixer à l'ajout, au moins deux semaines après sa publication (règle de version du projet).
+
+**Conséquences**
+- Aucun changement dans Épure PDF : pas de code, pas de permission, pas de dépendance.
+- La bibliothèque n'est ajoutée qu'au moment de l'implémentation de l'application séparée, après cette décision.
+- `SPEC.md` de la nouvelle application et sa feuille de route sont à rédiger dans son propre dépôt ou dossier, pas dans `EpurePDF`.
+
+**Réversibilité**
+Facile tant qu'aucune ligne de code n'est écrite : l'application peut être abandonnée sans effet sur Épure PDF.
